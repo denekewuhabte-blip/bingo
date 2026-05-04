@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beteseb Bingo - Official</title>
+    <style>
+        body {
+            background-color: #1a1a2e;
+            color: white;
+            font-family: sans-serif;
+            margin: 0;
+            padding: 10px;
+            overflow-x: hidden;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 5px;
+            border-bottom: 1px solid #3f3f5f;
+        }
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            background: #242444;
+            padding: 12px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-size: 11px;
+            text-align: center;
+        }
+        .stats-bar strong {
+            display: block;
+            font-size: 16px;
+            color: #00d2ff;
+        }
+        .timer {
+            background: #ffd700;
+            color: black;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+        .bingo-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 6px;
+            margin-top: 10px;
+        }
+        .cell {
+            background: #302b63;
+            border: 1px solid #3f3f5f;
+            padding: 15px 0;
+            text-align: center;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 15px;
+        }
+        .cell.active {
+            background: #e94560;
+            color: white;
+            box-shadow: 0 0 8px #e94560;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <span>← Back</span>
+        <span style="font-weight:bold; font-size: 18px;">Beteseb Bingo</span>
+        <span>↻</span>
+    </div>
+    
+    <div class="stats-bar">
+        <div>Main Wallet<strong>0.00</strong></div>
+        <div>Play Wallet<strong>0.00</strong></div>
+        <div>Stake<strong>10</strong></div>
+        <div class="timer">44 s</div>
+    </div>
+
+    <div class="bingo-grid" id="bingoGrid"></div>
+
+    <script>
+        const grid = document.getElementById('bingoGrid');
+        
+        // 1-100 ቁጥሮችን የሚፈጥር ኮድ
+        const activeNumbers = [1, 10, 11, 14, 21, 22, 24, 25, 26, 37, 44, 45, 49, 50, 54, 57, 58, 60, 61, 62, 68, 86];
+
+        for (let i = 1; i <= 100; i++) {
+            const cell = document.createElement('div');
+            cell.className = 'cell';
+            cell.innerText = i;
+            
+            // ምስሉ ላይ ያሉትን ቀይ ቁጥሮች ምልክት ለማድረግ
+            if (activeNumbers.includes(i)) {
+                cell.classList.add('active');
+            }
+            
+            grid.appendChild(cell);
+        }
+    </script>
+</body>
+</html>
